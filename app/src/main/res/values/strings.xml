@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Musicflow</string>
+
+    <string name="nav_home">Home</string>
+    <string name="nav_search">Search</string>
+    <string name="nav_library">Library</string>
+    <string name="nav_profile">Profile</string>
+
+    <string name="home_message">Recommendations will appear here in a later step. Nothing is playable yet.</string>
+    <string name="search_message">Search will be added in a later step.</string>
+    <string name="library_message">Your library, playlists and liked songs will be added in a later step.</string>
+    <string name="profile_message">Profile and settings, including the light and dark theme choice, will be added in a later step.</string>
+</resources>

@@ -7,8 +7,11 @@ Last updated: 2026-12-19. Every feature below is **Not started** unless this fil
 | Area | Status |
 |---|---|
 | Brand: logo and launcher icon assets | Done (assets only, not yet used in an app) |
-| Project skeleton, Hilt, Material 3 theme (dark and light) | Not started |
-| GitHub Actions build that produces an APK | Not started |
+| Project skeleton, Hilt, Material 3 theme (dark and light) | Written, **not yet built** (first CI run pending) |
+| Bottom navigation with Home, Search, Library, Profile | Written, **not yet built**. The four screens are honest "not built yet" placeholders |
+| GitHub Actions build that produces an APK | Written, **not yet run** |
+| Launcher icon from the Musicflow logo | Written, not yet seen on a device |
+| Unit tests | 3 navigation tests written, not yet run |
 | Local audio library (scan files on the device) | Not started |
 | Background playback (Media3 + `MediaSessionService`) | Not started |
 | Mini player | Not started |
@@ -34,6 +37,13 @@ Each phase ends with a build, a test run where tests exist, and an update of thi
 6. **Search and extras.** Search over songs, artists, albums and playlists; sleep timer, playback speed, equalizer integration, audio quality settings.
 7. **Lyrics.** Show lyrics from `.lrc` files next to the audio, and plain text where available.
 8. **Online sources.** A `MusicSource` provider interface, then one legal provider (candidates: public-domain and Creative Commons catalogues). Offline download only for tracks whose licence allows it.
+
+## Decisions
+
+- **One Gradle module for now.** The app starts as a single `app` module organised by package (`designsystem`, `navigation`, `feature/*`; `domain`, `data`, `playback`, `database`, `network` are added when they have code). Splitting into Gradle modules comes later, once the code exists to split. This keeps the first build simple, because builds cannot be run on the development side.
+- **Conservative library versions.** AGP 8.7.3, Kotlin 2.0.21, KSP 2.0.21-1.0.28, Hilt 2.52, Compose BOM 2024.10.01, Gradle 8.10.2. They are a known-compatible set. They are older than the latest releases and will be raised once the build is green.
+- **Theme follows the system** light or dark setting for now. The in-app switch arrives with the Profile and settings screen.
+- **minSdk 24**, so older entry-level phones are covered.
 
 ## Known limitations
 

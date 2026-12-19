@@ -4,7 +4,7 @@
 
 Musicflow is an Android music app built with Kotlin and Jetpack Compose. The goal is a premium, dark, music-focused experience with its own identity: personalised discovery like YouTube Music, and polished playback like Spotify, without copying either.
 
-> **Status: just started.** The repository contains the brand assets and the roadmap only. There is no app code yet, so nothing here can be built or run. See [docs/ROADMAP.md](docs/ROADMAP.md) for exactly what is planned and what is not done.
+> **Status: just started.** The project skeleton is written: theme, four-tab navigation and a CI workflow. It has **not been built yet**, and the app cannot play music. See [docs/ROADMAP.md](docs/ROADMAP.md) for exactly what is done and what is not.
 
 ## Planned stack
 
@@ -23,13 +23,21 @@ It does not scrape Spotify or YouTube Music, and it does not bypass DRM, subscri
 ## Repository layout (current)
 
 ```
-branding/
-  logo/          original logo and icon exports
-  android-res/   Android launcher icon resources (will move into app/src/main/res)
-docs/
-  ROADMAP.md     roadmap, limitations, feature status
+app/                       the Android app (single module for now)
+  src/main/java/com/musicflow/app/
+    designsystem/          theme (dark and light) and shared components
+    navigation/            bottom bar, nav host, app shell
+    feature/               home, search, library, profile screens
+branding/logo/             original logo and icon exports
+docs/ROADMAP.md            roadmap, decisions, limitations, feature status
+.github/workflows/         GitHub Actions build
 ```
 
 ## Building
 
-Development happens from an Android phone, so builds will run on GitHub Actions and publish an APK as a build artifact. The workflow does not exist yet; it is the first item on the roadmap.
+Development happens from an Android phone, so builds run on GitHub Actions.
+
+1. Open the repository on GitHub, go to **Actions**, and choose the **Android CI** workflow.
+2. A run starts on every push to `main`. You can also start one with **Run workflow**.
+3. When the run succeeds, open it and download the **musicflow-debug-apk** artifact at the bottom of the page. Unzip it and install the APK.
+4. If the run fails, open it. The summary at the top has a short error excerpt, and the **build-log** artifact has the full log.
