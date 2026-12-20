@@ -29,6 +29,7 @@ class MediaStoreSongRepository @Inject constructor(
             MediaStore.Audio.Media.ALBUM,
             MediaStore.Audio.Media.ALBUM_ID,
             MediaStore.Audio.Media.DURATION,
+            MediaStore.Audio.Media.DATE_ADDED,
         )
         val selection = "${MediaStore.Audio.Media.IS_MUSIC} != 0"
         val sortOrder = "${MediaStore.Audio.Media.TITLE} COLLATE NOCASE ASC"
@@ -41,6 +42,7 @@ class MediaStoreSongRepository @Inject constructor(
             val albumColumn = cursor.getColumnIndexOrThrow(MediaStore.Audio.Media.ALBUM)
             val albumIdColumn = cursor.getColumnIndexOrThrow(MediaStore.Audio.Media.ALBUM_ID)
             val durationColumn = cursor.getColumnIndexOrThrow(MediaStore.Audio.Media.DURATION)
+            val dateAddedColumn = cursor.getColumnIndexOrThrow(MediaStore.Audio.Media.DATE_ADDED)
 
             while (cursor.moveToNext()) {
                 val id = cursor.getLong(idColumn)
@@ -54,6 +56,7 @@ class MediaStoreSongRepository @Inject constructor(
                         durationMs = cursor.getLong(durationColumn),
                         uri = ContentUris.withAppendedId(collection, id).toString(),
                         artworkUri = ContentUris.withAppendedId(ALBUM_ART_URI, albumId).toString(),
+                        dateAddedSec = cursor.getLong(dateAddedColumn),
                     ),
                 )
             }
