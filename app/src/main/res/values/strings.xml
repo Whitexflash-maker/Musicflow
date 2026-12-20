@@ -9,6 +9,19 @@
 
     <string name="home_message">Recommendations will appear here in a later step. Nothing is playable yet.</string>
     <string name="search_message">Search will be added in a later step.</string>
-    <string name="library_message">Your library, playlists and liked songs will be added in a later step.</string>
+    <string name="unknown_artist">Unknown artist</string>
+
+    <string name="library_song_count">Songs on this device: %1$d</string>
+    <string name="library_empty">No music files were found on this device. Add audio files to your phone and open this screen again.</string>
+    <string name="library_error">The music on this device could not be read.</string>
+    <string name="library_retry">Try again</string>
+    <string name="library_permission_message">Musicflow needs permission to read the audio files on your phone so it can list and play them. Files are never uploaded.</string>
+    <string name="library_permission_allow">Allow access</string>
+    <string name="library_permission_settings">Open app settings</string>
+
+    <string name="player_previous">Previous</string>
+    <string name="player_play">Play</string>
+    <string name="player_pause">Pause</string>
+    <string name="player_next">Next</string>
     <string name="profile_message">Profile and settings, including the light and dark theme choice, will be added in a later step.</string>
 </resources>

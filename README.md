@@ -4,7 +4,7 @@
 
 Musicflow is an Android music app built with Kotlin and Jetpack Compose. The goal is a premium, dark, music-focused experience with its own identity: personalised discovery like YouTube Music, and polished playback like Spotify, without copying either.
 
-> **Status: just started.** The project skeleton is written: theme, four-tab navigation and a CI workflow. It has **not been built yet**, and the app cannot play music. See [docs/ROADMAP.md](docs/ROADMAP.md) for exactly what is done and what is not.
+> **Status: early.** Written but **not yet built or run**: theme, four-tab navigation, device music library, background playback and a basic mini player. Nothing has been verified on a phone yet. See [docs/ROADMAP.md](docs/ROADMAP.md) for exactly what is done and what is not.
 
 ## Planned stack
 
@@ -25,9 +25,14 @@ It does not scrape Spotify or YouTube Music, and it does not bypass DRM, subscri
 ```
 app/                       the Android app (single module for now)
   src/main/java/com/musicflow/app/
+    core/util/             small shared helpers
+    domain/                Song model and the SongRepository interface
+    data/local/            reads music files through MediaStore
+    playback/              background playback service and the app's connection to it
+    di/                    Hilt modules
     designsystem/          theme (dark and light) and shared components
     navigation/            bottom bar, nav host, app shell
-    feature/               home, search, library, profile screens
+    feature/               home, search, library, player (mini player), profile
 branding/logo/             original logo and icon exports
 docs/ROADMAP.md            roadmap, decisions, limitations, feature status
 .github/workflows/         GitHub Actions build

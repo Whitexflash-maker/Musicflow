@@ -1,0 +1,26 @@
+package com.musicflow.app.feature.player
+
+import androidx.lifecycle.ViewModel
+import com.musicflow.app.playback.PlaybackState
+import com.musicflow.app.playback.PlayerConnection
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
+import kotlinx.coroutines.flow.StateFlow
+
+@HiltViewModel
+class PlayerViewModel @Inject constructor(
+    private val connection: PlayerConnection,
+) : ViewModel() {
+
+    val state: StateFlow<PlaybackState> = connection.state
+
+    init {
+        connection.connect()
+    }
+
+    fun togglePlayPause() = connection.togglePlayPause()
+
+    fun skipToNext() = connection.skipToNext()
+
+    fun skipToPrevious() = connection.skipToPrevious()
+}
