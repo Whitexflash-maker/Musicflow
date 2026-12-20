@@ -1,20 +1,20 @@
 # Musicflow roadmap
 
-Last updated: 2026-12-19. Every feature below is **Not started** unless this file says otherwise.
+Last updated: 2026-12-21. "CI build OK" means the GitHub Actions build compiled the code and the unit tests passed (run on commit 1c7e10d). It does **not** mean the feature has been tried on a phone; nothing has been yet. Every feature below is **Not started** unless this file says otherwise.
 
 ## Feature status
 
 | Area | Status |
 |---|---|
 | Brand: logo and launcher icon assets | Done (assets only, not yet used in an app) |
-| Project skeleton, Hilt, Material 3 theme (dark and light) | Written, **not yet built** (first CI run pending) |
-| Bottom navigation with Home, Search, Library, Profile | Written, **not yet built**. The four screens are honest "not built yet" placeholders |
-| GitHub Actions build that produces an APK | Written, **not yet run** |
+| Project skeleton, Hilt, Material 3 theme (dark and light) | CI build OK. Not yet seen on a device |
+| Bottom navigation with Home, Search, Library, Profile | CI build OK. Not yet seen on a device. Home, Search and Profile are honest "not built yet" placeholders |
+| GitHub Actions build that produces an APK | Works: the CI run builds the debug APK |
 | Launcher icon from the Musicflow logo | Written, not yet seen on a device |
-| Unit tests | 3 navigation tests and 5 duration-format tests written, not yet run |
-| Local audio library (scan files on the device) | Written, **not yet built or run**. Reads MediaStore after the user grants permission; shown in the Library tab, sorted by title |
-| Background playback (Media3 + `MediaSessionService`) | Written, **not yet built or run**. Tap a song to play the whole library as the queue; media notification and lock-screen controls come from Media3 |
-| Mini player | Basic version written, **not yet built or run**: artwork, title, artist, previous, play/pause, next, progress bar. Missing: shuffle, repeat, device output indicator, art-based background, tap to open the full player |
+| Unit tests | 8 tests (3 navigation, 5 duration-format) pass in CI |
+| Local audio library (scan files on the device) | CI build OK, **not tried on a device**. Reads MediaStore after the user grants permission; shown in the Library tab, sorted by title |
+| Background playback (Media3 + `MediaSessionService`) | CI build OK, **not tried on a device**. Tap a song to play the whole library as the queue; media notification and lock-screen controls come from Media3 |
+| Mini player | Basic version, CI build OK, **not tried on a device**: artwork, title, artist, previous, play/pause, next, progress bar. Missing: shuffle, repeat, device output indicator, art-based background, tap to open the full player |
 | Full Now Playing screen | Not started |
 | Queue, shuffle, repeat | Not started |
 | Playlists, likes, recently played (Room) | Not started |

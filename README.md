@@ -4,7 +4,7 @@
 
 Musicflow is an Android music app built with Kotlin and Jetpack Compose. The goal is a premium, dark, music-focused experience with its own identity: personalised discovery like YouTube Music, and polished playback like Spotify, without copying either.
 
-> **Status: early.** Written but **not yet built or run**: theme, four-tab navigation, device music library, background playback and a basic mini player. Nothing has been verified on a phone yet. See [docs/ROADMAP.md](docs/ROADMAP.md) for exactly what is done and what is not.
+> **Status: early.** The code for theme, four-tab navigation, device music library, background playback and a basic mini player builds on GitHub Actions and its unit tests pass. Nothing has been tried on a phone yet. See [docs/ROADMAP.md](docs/ROADMAP.md) for exactly what is done and what is not.
 
 ## Planned stack
 
