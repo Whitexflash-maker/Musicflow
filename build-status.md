@@ -73,7 +73,8 @@ e: file:///home/runner/work/Musicflow/Musicflow/app/src/main/java/com/musicflow/
 e: file:///home/runner/work/Musicflow/Musicflow/app/src/main/java/com/musicflow/app/feature/home/HomeScreen.kt:113:42 Unresolved reference 'id'.
 e: file:///home/runner/work/Musicflow/Musicflow/app/src/main/java/com/musicflow/app/feature/home/HomeScreen.kt:114:47 Unresolved reference 'play'.
 e: file:///home/runner/work/Musicflow/Musicflow/app/src/main/java/com/musicflow/app/feature/home/HomeScreen.kt:122:33 Unresolved reference 'size'.
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1797806951065.json
+Finished executing kotlin compiler using DAEMON strategy
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1797807035680.json
 
 FAILURE: Build failed with an exception.
 
@@ -83,7 +84,7 @@ Execution failed for task ':app:compileDebugKotlin'.
    > Compilation error. See log for more details
 
 * Try:
-> Run with --info or --debug option to get more log output.
+> Run with --debug option to get more log output.
 > Run with --scan to get full insights.
 --
 org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':app:compileDebugKotlin'.
@@ -94,6 +95,6 @@ org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':app:com
 	at org.gradle.api.internal.tasks.execution.FinalizePropertiesTaskExecuter.execute(FinalizePropertiesTaskExecuter.java:46)
 	at org.gradle.api.internal.tasks.execution.ResolveTaskExecutionModeExecuter.execute(ResolveTaskExecutionModeExecuter.java:51)
 --
-BUILD FAILED in 21s
-30 actionable tasks: 14 executed, 16 from cache
+BUILD FAILED in 23s
+30 actionable tasks: 13 executed, 17 from cache
 ```
