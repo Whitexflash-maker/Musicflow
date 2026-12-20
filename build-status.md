@@ -5,7 +5,8 @@
 - run: https://github.com/Whitexflash-maker/Musicflow/actions/runs/50690756165
 
 ```
-> Task :app:compileDebugKotlin FAILED
+e: The daemon has terminated unexpectedly on startup attempt #1 with error code: 0. The daemon process output:
+    1. Kotlin compile daemon is ready
 e: file:///home/runner/work/Musicflow/Musicflow/app/src/main/java/com/musicflow/app/feature/home/HomeScreen.kt:55:27 Unresolved reference 'HomeViewModel'.
 e: file:///home/runner/work/Musicflow/Musicflow/app/src/main/java/com/musicflow/app/feature/home/HomeScreen.kt:55:43 Cannot infer type for this parameter. Please specify it explicitly.
 e: file:///home/runner/work/Musicflow/Musicflow/app/src/main/java/com/musicflow/app/feature/home/HomeScreen.kt:60:56 Unresolved reference 'load'.
@@ -73,8 +74,9 @@ e: file:///home/runner/work/Musicflow/Musicflow/app/src/main/java/com/musicflow/
 e: file:///home/runner/work/Musicflow/Musicflow/app/src/main/java/com/musicflow/app/feature/home/HomeScreen.kt:113:42 Unresolved reference 'id'.
 e: file:///home/runner/work/Musicflow/Musicflow/app/src/main/java/com/musicflow/app/feature/home/HomeScreen.kt:114:47 Unresolved reference 'play'.
 e: file:///home/runner/work/Musicflow/Musicflow/app/src/main/java/com/musicflow/app/feature/home/HomeScreen.kt:122:33 Unresolved reference 'size'.
-Finished executing kotlin compiler using DAEMON strategy
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1797807035680.json
+
+> Task :app:compileDebugKotlin FAILED
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1797807352669.json
 
 FAILURE: Build failed with an exception.
 
@@ -84,7 +86,7 @@ Execution failed for task ':app:compileDebugKotlin'.
    > Compilation error. See log for more details
 
 * Try:
-> Run with --debug option to get more log output.
+> Run with --info or --debug option to get more log output.
 > Run with --scan to get full insights.
 --
 org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':app:compileDebugKotlin'.
@@ -95,6 +97,6 @@ org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':app:com
 	at org.gradle.api.internal.tasks.execution.FinalizePropertiesTaskExecuter.execute(FinalizePropertiesTaskExecuter.java:46)
 	at org.gradle.api.internal.tasks.execution.ResolveTaskExecutionModeExecuter.execute(ResolveTaskExecutionModeExecuter.java:51)
 --
-BUILD FAILED in 23s
+BUILD FAILED in 20s
 30 actionable tasks: 13 executed, 17 from cache
 ```
