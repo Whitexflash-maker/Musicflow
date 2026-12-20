@@ -6,6 +6,9 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -41,6 +44,49 @@ jobs:
             grep -E "^e: |error:|FAILED|What went wrong|Execution failed|Could not " -A6 build.log | head -120
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Publish build result to the ci-status branch
+        if: always() && github.event_name != 'pull_request'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          set +e
+          {
+            echo "# Build result"
+            echo
+            echo "- commit: $GITHUB_SHA"
+            echo "- result: $JOB_STATUS"
+            echo "- run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            echo
+            echo '```'
+            if [ -f build.log ]; then
+              if [ "$JOB_STATUS" = "success" ]; then
+                tail -n 25 build.log
+              else
+                grep -E "^e: |error:|FAILED|What went wrong|Execution failed|Could not " -A6 build.log | head -n 150
+              fi
+            else
+              echo "build.log was not created (the build stopped before Gradle started)."
+            fi
+            echo '```'
+          } > /tmp/build-status.md
+
+          REMOTE="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          rm -rf /tmp/ci-status
+          if ! git clone --depth 1 --branch ci-status "$REMOTE" /tmp/ci-status 2>/dev/null; then
+            mkdir /tmp/ci-status
+            git -C /tmp/ci-status init -q -b ci-status
+            git -C /tmp/ci-status remote add origin "$REMOTE"
+          fi
+          cp /tmp/build-status.md /tmp/ci-status/build-status.md
+          git -C /tmp/ci-status config user.name "github-actions[bot]"
+          git -C /tmp/ci-status config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C /tmp/ci-status add build-status.md
+          git -C /tmp/ci-status commit -q -m "Build result for ${GITHUB_SHA::7}: $JOB_STATUS"
+          git -C /tmp/ci-status push -q origin ci-status
+          exit 0
 
       - name: Upload debug APK
         if: success()
