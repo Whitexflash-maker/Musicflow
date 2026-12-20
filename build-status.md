@@ -1,18 +1,18 @@
 # Build result
 
-- commit: 725030de5545368ca5549f0da528aac83e2c8e33
+- commit: d9b01de44671777ec4cbb46f91300b4b09bca711
 - result: success
-- run: https://github.com/Whitexflash-maker/Musicflow/actions/runs/50676810120
+- run: https://github.com/Whitexflash-maker/Musicflow/actions/runs/50686301346
 
 ```
-> Task :app:compressDebugAssets FROM-CACHE
-> Task :app:desugarDebugFileDependencies FROM-CACHE
-> Task :app:dexBuilderDebug FROM-CACHE
+> Task :app:compileDebugUnitTestKotlin FROM-CACHE
+> Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:hiltAggregateDepsDebugUnitTest FROM-CACHE
+> Task :app:hiltJavaCompileDebugUnitTest NO-SOURCE
+> Task :app:processDebugUnitTestJavaRes
+> Task :app:transformDebugUnitTestClassesWithAsm FROM-CACHE
+> Task :app:testDebugUnitTest FROM-CACHE
 > Task :app:mergeDebugGlobalSynthetics FROM-CACHE
-> Task :app:mergeDebugJniLibFolders
-> Task :app:checkDebugDuplicateClasses
-> Task :app:mergeDebugNativeLibs
-> Task :app:mergeExtDexDebug FROM-CACHE
 > Task :app:mergeLibDexDebug FROM-CACHE
 > Task :app:mergeProjectDexDebug FROM-CACHE
 
@@ -26,8 +26,8 @@ Unable to strip the following libraries, packaging them as they are: libandroidx
 > Task :app:packageDebug
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1797799023665.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1797804428689.json
 
-BUILD SUCCESSFUL in 15s
-49 actionable tasks: 19 executed, 30 from cache
+BUILD SUCCESSFUL in 22s
+49 actionable tasks: 23 executed, 26 from cache
 ```
