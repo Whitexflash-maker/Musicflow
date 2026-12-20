@@ -11,4 +11,6 @@ data class Song(
     /** Where the audio can be read from (a content:// URI for device files). */
     val uri: String,
     val artworkUri: String?,
+    /** When the file was added to the device (seconds since 1970). */
+    val dateAddedSec: Long = 0L,
 )
