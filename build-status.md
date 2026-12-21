@@ -1,33 +1,33 @@
 # Build result
 
-- commit: 691ebf510fdbfd887496da618375160172f1f52f
+- commit: dd5d11fbeda16d6b43b729d5fd331d1ae390873d
 - result: success
-- run: https://github.com/Whitexflash-maker/Musicflow/actions/runs/50692143348
+- run: https://github.com/Whitexflash-maker/Musicflow/actions/runs/50740116459
 
 ```
-
+> Task :app:hiltAggregateDepsDebug FROM-CACHE
+> Task :app:hiltJavaCompileDebug
+> Task :app:processDebugJavaRes
+> Task :app:bundleDebugClassesToCompileJar
+> Task :app:transformDebugClassesWithAsm
+> Task :app:bundleDebugClassesToRuntimeJar
+> Task :app:kspDebugUnitTestKotlin
+> Task :app:mergeDebugJavaResource
+> Task :app:dexBuilderDebug
+> Task :app:mergeDebugGlobalSynthetics FROM-CACHE
+> Task :app:mergeProjectDexDebug
+> Task :app:compileDebugUnitTestKotlin
+> Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:hiltAggregateDepsDebugUnitTest FROM-CACHE
+> Task :app:hiltJavaCompileDebugUnitTest NO-SOURCE
+> Task :app:processDebugUnitTestJavaRes
+> Task :app:transformDebugUnitTestClassesWithAsm
+> Task :app:testDebugUnitTest
 > Task :app:packageDebug
-Custom actions are attached to task ':app:packageDebug'.
-Caching disabled for task ':app:packageDebug' because:
-  Caching has been disabled for the task
-Task ':app:packageDebug' is not up-to-date because:
-  No history is available.
-The input changes require a full rebuild for incremental task ':app:packageDebug'.
-Resolve mutations for :app:createDebugApkListingFileRedirect (Thread[Execution worker Thread 3,5,main]) started.
-:app:createDebugApkListingFileRedirect (Thread[Execution worker Thread 3,5,main]) started.
-
 > Task :app:createDebugApkListingFileRedirect
-Caching disabled for task ':app:createDebugApkListingFileRedirect' because:
-  Caching has been disabled for the task
-Task ':app:createDebugApkListingFileRedirect' is not up-to-date because:
-  No history is available.
-Resolve mutations for :app:assembleDebug (Thread[Execution worker Thread 3,5,main]) started.
-:app:assembleDebug (Thread[Execution worker Thread 3,5,main]) started.
-
 > Task :app:assembleDebug
-Skipping task ':app:assembleDebug' as it has no actions.
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1797808105162.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1797833132842.json
 
-BUILD SUCCESSFUL in 25s
-49 actionable tasks: 19 executed, 30 from cache
+BUILD SUCCESSFUL in 44s
+49 actionable tasks: 35 executed, 14 from cache
 ```
