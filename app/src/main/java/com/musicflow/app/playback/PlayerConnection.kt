@@ -103,6 +103,16 @@ class PlayerConnection @Inject constructor(
         }
     }
 
+    fun seekTo(positionMs: Long) = runWhenConnected { player -> player.seekTo(positionMs.coerceAtLeast(0L)) }
+
+    fun toggleShuffle() = runWhenConnected { player ->
+        player.shuffleModeEnabled = !player.shuffleModeEnabled
+    }
+
+    fun cycleRepeat() = runWhenConnected { player ->
+        player.repeatMode = player.repeatMode.toRepeatMode().next().toPlayerRepeatMode()
+    }
+
     fun togglePlayPause() = runWhenConnected { player ->
         if (player.isPlaying) player.pause() else player.play()
     }
@@ -136,6 +146,8 @@ class PlayerConnection @Inject constructor(
             durationMs = if (duration == C.TIME_UNSET) 0L else duration.coerceAtLeast(0L),
             hasNext = player.hasNextMediaItem(),
             errorMessage = lastError,
+            shuffleEnabled = player.shuffleModeEnabled,
+            repeatMode = player.repeatMode.toRepeatMode(),
         )
     }
 
@@ -154,6 +166,18 @@ class PlayerConnection @Inject constructor(
             tickerJob?.cancel()
             tickerJob = null
         }
+    }
+
+    private fun Int.toRepeatMode(): RepeatMode = when (this) {
+        Player.REPEAT_MODE_ALL -> RepeatMode.All
+        Player.REPEAT_MODE_ONE -> RepeatMode.One
+        else -> RepeatMode.Off
+    }
+
+    private fun RepeatMode.toPlayerRepeatMode(): Int = when (this) {
+        RepeatMode.Off -> Player.REPEAT_MODE_OFF
+        RepeatMode.All -> Player.REPEAT_MODE_ALL
+        RepeatMode.One -> Player.REPEAT_MODE_ONE
     }
 
     private fun Song.toMediaItem(): MediaItem =

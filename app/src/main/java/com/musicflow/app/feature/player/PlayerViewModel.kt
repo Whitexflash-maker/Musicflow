@@ -20,6 +20,12 @@ class PlayerViewModel @Inject constructor(
 
     fun togglePlayPause() = connection.togglePlayPause()
 
+    fun seekTo(positionMs: Long) = connection.seekTo(positionMs)
+
+    fun toggleShuffle() = connection.toggleShuffle()
+
+    fun cycleRepeat() = connection.cycleRepeat()
+
     fun skipToNext() = connection.skipToNext()
 
     fun skipToPrevious() = connection.skipToPrevious()

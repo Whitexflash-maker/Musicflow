@@ -23,6 +23,12 @@
     <string name="player_play">Play</string>
     <string name="player_pause">Pause</string>
     <string name="player_next">Next</string>
+    <string name="now_playing_title">Now playing</string>
+    <string name="player_close">Close player</string>
+    <string name="player_shuffle">Shuffle</string>
+    <string name="player_repeat_off">Repeat off</string>
+    <string name="player_repeat_all">Repeat all songs</string>
+    <string name="player_repeat_one">Repeat this song</string>
     <string name="player_error">Playback error: %1$s</string>
     <string name="crash_report_title">Musicflow closed unexpectedly last time</string>
     <string name="crash_report_close">Close</string>

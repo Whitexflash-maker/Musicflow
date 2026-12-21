@@ -27,12 +27,14 @@ import com.musicflow.app.designsystem.component.SongArtwork
 @Composable
 fun MiniPlayer(
     viewModel: PlayerViewModel,
+    onOpen: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
 
     AnimatedVisibility(visible = state.hasMedia, modifier = modifier) {
         Surface(
+            onClick = onOpen,
             color = MaterialTheme.colorScheme.surfaceContainerHigh,
             shape = MaterialTheme.shapes.large,
             modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),

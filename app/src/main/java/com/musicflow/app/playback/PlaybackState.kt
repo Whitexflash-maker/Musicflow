@@ -11,6 +11,8 @@ data class PlaybackState(
     val durationMs: Long = 0L,
     val hasNext: Boolean = false,
     val errorMessage: String? = null,
+    val shuffleEnabled: Boolean = false,
+    val repeatMode: RepeatMode = RepeatMode.Off,
 ) {
     val hasMedia: Boolean get() = mediaId != null
 
