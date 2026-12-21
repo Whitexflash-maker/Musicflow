@@ -11,12 +11,12 @@ Last updated: 2026-12-21. "CI build OK" means the GitHub Actions build compiled 
 | Bottom navigation with Home, Search, Library, Profile | CI build OK. Not yet seen on a device. Home, Search and Profile are honest "not built yet" placeholders |
 | GitHub Actions build that produces an APK | Works: the CI run builds the debug APK |
 | Launcher icon from the Musicflow logo | Written, not yet seen on a device |
-| Unit tests | 8 tests (3 navigation, 5 duration-format) pass in CI |
+| Unit tests | 12 tests (3 navigation, 5 duration-format, 2 crash report, 2 repeat mode and progress) in the source; the CI build ran them and passed |
 | Local audio library (scan files on the device) | CI build OK, **not tried on a device**. Reads MediaStore after the user grants permission; shown in the Library tab, sorted by title |
 | Background playback (Media3 + `MediaSessionService`) | CI build OK, **not tried on a device**. Tap a song to play the whole library as the queue; media notification and lock-screen controls come from Media3 |
-| Mini player | Basic version, CI build OK, **not tried on a device**: artwork, title, artist, previous, play/pause, next, progress bar. Missing: shuffle, repeat, device output indicator, art-based background, tap to open the full player |
-| Full Now Playing screen | Not started |
-| Queue, shuffle, repeat | Not started |
+| Mini player | Seen working in a phone recording (artwork, title, play/pause, notification). Tap opens the full player (new, not yet tried). Missing: shuffle and repeat buttons, device output indicator, art-based background |
+| Full Now Playing screen | CI build OK, **not tried on a device**: large artwork over a blurred copy of itself (Android 12+; plain background on older phones), seek bar, previous, play/pause, next, shuffle, repeat. Missing: like, queue, lyrics and effects tabs, output selection, animated artwork |
+| Queue, shuffle, repeat | Shuffle and repeat (off / all / one) are in the Now Playing screen, CI build OK, not tried on a device. The queue list is not built |
 | Playlists, likes, recently played (Room) | Not started |
 | Home screen with recommendation sections | Not started |
 | Search, Library, Profile | Not started |
