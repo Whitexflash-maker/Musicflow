@@ -10,6 +10,7 @@ data class PlaybackState(
     val positionMs: Long = 0L,
     val durationMs: Long = 0L,
     val hasNext: Boolean = false,
+    val errorMessage: String? = null,
 ) {
     val hasMedia: Boolean get() = mediaId != null
 

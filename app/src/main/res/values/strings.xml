@@ -23,5 +23,8 @@
     <string name="player_play">Play</string>
     <string name="player_pause">Pause</string>
     <string name="player_next">Next</string>
+    <string name="player_error">Playback error: %1$s</string>
+    <string name="crash_report_title">Musicflow closed unexpectedly last time</string>
+    <string name="crash_report_close">Close</string>
     <string name="profile_message">Profile and settings, including the light and dark theme choice, will be added in a later step.</string>
 </resources>

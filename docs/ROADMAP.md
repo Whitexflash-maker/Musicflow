@@ -55,5 +55,6 @@ Each phase ends with a build, a test run where tests exist, and an update of thi
 - The library list loads once when the Library tab opens. Files added later appear after the app is reopened; automatic refresh is not built yet.
 - Very large libraries (thousands of songs) are all sent to the player as one queue. This is untested and may be slow on weak phones.
 - Any legal online provider will need API keys or terms that the project owner must accept.
+- Playback was seen working on one device recording (song plays, mini player and notification appear), but in another recording the app closed right after tapping a song. The cause is not known yet. A crash report dialog and a playback error line in the mini player were added to capture it.
 - Development is done from a phone. There is no local emulator, so testing means installing the APK built by GitHub Actions.
 - Entry-level Android phones are the performance target, so animations and image loading are kept light.

@@ -6,6 +6,7 @@ import android.net.Uri
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
+import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.session.MediaController
 import androidx.media3.session.SessionToken
@@ -43,8 +44,17 @@ class PlayerConnection @Inject constructor(
     private var controllerFuture: ListenableFuture<MediaController>? = null
     private var pendingCommand: ((MediaController) -> Unit)? = null
     private var tickerJob: Job? = null
+    private var lastError: String? = null
 
     private val playerListener = object : Player.Listener {
+        override fun onPlayerError(error: PlaybackException) {
+            lastError = "${error.errorCodeName}: ${error.message.orEmpty()}"
+        }
+
+        override fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int) {
+            lastError = null
+        }
+
         override fun onEvents(player: Player, events: Player.Events) {
             publish(player)
             updateTicker(player.isPlaying)
@@ -85,6 +95,7 @@ class PlayerConnection @Inject constructor(
         if (songs.isEmpty()) return
         val items = songs.map { it.toMediaItem() }
         val index = startIndex.coerceIn(0, items.lastIndex)
+        lastError = null
         runWhenConnected { player ->
             player.setMediaItems(items, index, C.TIME_UNSET)
             player.prepare()
@@ -124,6 +135,7 @@ class PlayerConnection @Inject constructor(
             positionMs = player.currentPosition.coerceAtLeast(0L),
             durationMs = if (duration == C.TIME_UNSET) 0L else duration.coerceAtLeast(0L),
             hasNext = player.hasNextMediaItem(),
+            errorMessage = lastError,
         )
     }
 

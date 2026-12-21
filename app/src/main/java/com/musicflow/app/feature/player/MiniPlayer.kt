@@ -55,11 +55,20 @@ fun MiniPlayer(
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
+                        val error = state.errorMessage
                         Text(
-                            text = state.artist ?: stringResource(R.string.unknown_artist),
+                            text = if (error != null) {
+                                stringResource(R.string.player_error, error)
+                            } else {
+                                state.artist ?: stringResource(R.string.unknown_artist)
+                            },
                             style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            maxLines = 1,
+                            color = if (error != null) {
+                                MaterialTheme.colorScheme.error
+                            } else {
+                                MaterialTheme.colorScheme.onSurfaceVariant
+                            },
+                            maxLines = 2,
                             overflow = TextOverflow.Ellipsis,
                         )
                     }
