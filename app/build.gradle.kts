@@ -62,6 +62,7 @@ dependencies {
     implementation(libs.androidx.media3.session)
     implementation(libs.guava)
     implementation(libs.coil.compose)
+    implementation(libs.haze)
 
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)

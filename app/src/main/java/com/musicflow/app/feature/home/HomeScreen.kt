@@ -38,6 +38,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.musicflow.app.R
+import com.musicflow.app.designsystem.component.LocalContentBottomInset
 import com.musicflow.app.designsystem.component.SongArtwork
 import com.musicflow.app.domain.model.Song
 
@@ -71,7 +72,10 @@ fun HomeScreen(viewModel: HomeViewModel = hiltViewModel()) {
     val recentlyAdded = remember(songs) { songs.sortedByDescending { it.dateAddedSec }.take(10) }
     val quickPicks = remember(songs) { songs.shuffled().take(6) }
 
-    LazyColumn(modifier = Modifier.fillMaxSize()) {
+    LazyColumn(
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(bottom = LocalContentBottomInset.current),
+    ) {
         item {
             Text(
                 text = stringResource(R.string.nav_home),

@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -45,6 +46,7 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.musicflow.app.R
 import com.musicflow.app.core.util.formatDuration
+import com.musicflow.app.designsystem.component.LocalContentBottomInset
 import com.musicflow.app.designsystem.component.SongArtwork
 import com.musicflow.app.domain.model.Song
 
@@ -130,7 +132,10 @@ private fun SongList(
     currentMediaId: String?,
     onSongClick: (Int) -> Unit,
 ) {
-    LazyColumn(modifier = Modifier.fillMaxSize()) {
+    LazyColumn(
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(bottom = LocalContentBottomInset.current),
+    ) {
         item {
             Text(
                 text = stringResource(R.string.nav_library),

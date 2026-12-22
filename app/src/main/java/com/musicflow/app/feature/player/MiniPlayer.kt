@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -15,6 +16,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
@@ -22,22 +24,29 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.musicflow.app.R
 import com.musicflow.app.designsystem.component.SongArtwork
+import com.musicflow.app.designsystem.component.glass
+import dev.chrisbanes.haze.HazeState
 
 /** Compact player shown above the bottom navigation while a song is loaded. */
 @Composable
 fun MiniPlayer(
     viewModel: PlayerViewModel,
     onOpen: () -> Unit,
+    hazeState: HazeState,
     modifier: Modifier = Modifier,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val shape = RoundedCornerShape(28.dp)
 
     AnimatedVisibility(visible = state.hasMedia, modifier = modifier) {
         Surface(
             onClick = onOpen,
-            color = MaterialTheme.colorScheme.surfaceContainerHigh,
-            shape = MaterialTheme.shapes.large,
-            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+            color = Color.Transparent,
+            shape = shape,
+            // The gap below the mini player is outside the glass, and only exists while it is shown.
+            modifier = Modifier
+                .padding(bottom = 8.dp)
+                .glass(hazeState, shape),
         ) {
             Column {
                 Row(
