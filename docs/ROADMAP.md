@@ -15,6 +15,7 @@ Last updated: 2026-12-21. "CI build OK" means the GitHub Actions build compiled 
 | Local audio library (scan files on the device) | CI build OK, **not tried on a device**. Reads MediaStore after the user grants permission; shown in the Library tab, sorted by title |
 | Background playback (Media3 + `MediaSessionService`) | CI build OK, **not tried on a device**. Tap a song to play the whole library as the queue; media notification and lock-screen controls come from Media3 |
 | Mini player | Seen working in a phone recording (artwork, title, play/pause, notification). Tap opens the full player (new, not yet tried). Missing: shuffle and repeat buttons, device output indicator, art-based background |
+| Glass look (floating mini player and bottom bar blur the content behind them) | CI build OK, **not tried on a device**. Uses Haze 1.3.1. Blur needs Android 12+; older phones get a mostly solid colour. Blur strength, tint and a lighter mode are not adjustable yet (planned for the Profile/settings step) |
 | Full Now Playing screen | CI build OK, **not tried on a device**: large artwork over a blurred copy of itself (Android 12+; plain background on older phones), seek bar, previous, play/pause, next, shuffle, repeat. Missing: like, queue, lyrics and effects tabs, output selection, animated artwork |
 | Queue, shuffle, repeat | Shuffle and repeat (off / all / one) are in the Now Playing screen, CI build OK, not tried on a device. The queue list is not built |
 | Playlists, likes, recently played (Room) | Not started |
@@ -42,6 +43,7 @@ Each phase ends with a build, a test run where tests exist, and an update of thi
 
 - **One Gradle module for now.** The app starts as a single `app` module organised by package (`designsystem`, `navigation`, `feature/*`; `domain`, `data`, `playback`, `database`, `network` are added when they have code). Splitting into Gradle modules comes later, once the code exists to split. This keeps the first build simple, because builds cannot be run on the development side.
 - **Conservative library versions.** AGP 8.7.3, Kotlin 2.0.21, KSP 2.0.21-1.0.28, Hilt 2.52, Compose BOM 2024.10.01, Gradle 8.10.2. They are a known-compatible set. They are older than the latest releases and will be raised once the build is green.
+- **Haze 1.3.1 for the glass blur.** Haze is Apache-2.0. Haze 2.x needs a much newer Kotlin and Compose than this project uses, so the last 1.x line that fits is used. Its Android 12+ blur needs no extra setup; older phones get a solid fallback.
 - **Theme follows the system** light or dark setting for now. The in-app switch arrives with the Profile and settings screen.
 - **minSdk 24**, so older entry-level phones are covered.
 - **Playback queue = the whole library**, in title order, starting at the tapped song. Shuffle and queue editing come with the Now Playing step.
