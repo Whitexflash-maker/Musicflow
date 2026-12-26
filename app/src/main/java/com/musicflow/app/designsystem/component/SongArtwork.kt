@@ -41,7 +41,7 @@ fun SongArtwork(
             modifier = Modifier.size(size / 2),
         )
         AsyncImage(
-            model = artworkUri,
+            model = rememberArtworkRequest(artworkUri),
             contentDescription = null,
             contentScale = ContentScale.Crop,
             modifier = Modifier.size(size),

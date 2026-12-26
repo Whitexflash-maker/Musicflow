@@ -72,6 +72,7 @@ import com.musicflow.app.R
 import com.musicflow.app.core.util.formatDuration
 import com.musicflow.app.designsystem.component.SongArtwork
 import com.musicflow.app.designsystem.component.glass
+import com.musicflow.app.designsystem.component.rememberArtworkRequest
 import com.musicflow.app.designsystem.theme.MusicflowTheme
 import com.musicflow.app.playback.PlaybackState
 import com.musicflow.app.playback.QueueItem
@@ -161,7 +162,7 @@ private fun NowPlayingContent(
         ) {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && state.artworkUri != null) {
                 AsyncImage(
-                    model = state.artworkUri,
+                    model = rememberArtworkRequest(state.artworkUri),
                     contentDescription = null,
                     contentScale = ContentScale.Crop,
                     modifier = Modifier
@@ -281,9 +282,11 @@ private fun NowPlayingContent(
 
 @Composable
 private fun Artwork(artworkUri: String?, scale: Float) {
+    // Wide pictures keep their own shape once the black bars are gone, so nothing is cut off.
+    var ratio by remember(artworkUri) { mutableStateOf(1f) }
     Box(
         modifier = Modifier
-            .aspectRatio(1f)
+            .aspectRatio(ratio)
             .graphicsLayer {
                 scaleX = scale
                 scaleY = scale
@@ -300,9 +303,15 @@ private fun Artwork(artworkUri: String?, scale: Float) {
             modifier = Modifier.size(96.dp),
         )
         AsyncImage(
-            model = artworkUri,
+            model = rememberArtworkRequest(artworkUri),
             contentDescription = null,
             contentScale = ContentScale.Crop,
+            onSuccess = { loaded ->
+                val picture = loaded.result.drawable
+                if (picture.intrinsicWidth > 0 && picture.intrinsicHeight > 0) {
+                    ratio = (picture.intrinsicWidth.toFloat() / picture.intrinsicHeight).coerceIn(0.75f, 1.9f)
+                }
+            },
             modifier = Modifier.fillMaxSize(),
         )
     }
