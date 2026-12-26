@@ -8,7 +8,10 @@
     <string name="nav_profile">Profile</string>
 
     <string name="home_message">Recommendations will appear here in a later step. Nothing is playable yet.</string>
-    <string name="search_message">Search will be added in a later step.</string>
+    <string name="search_hint">Songs, artists, albums</string>
+    <string name="search_clear">Clear</string>
+    <string name="search_start">Search the songs on this phone.</string>
+    <string name="search_no_results">No songs found.</string>
     <string name="unknown_artist">Unknown artist</string>
 
     <string name="library_song_count">Songs on this device: %1$d</string>
