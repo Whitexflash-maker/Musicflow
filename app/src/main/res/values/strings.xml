@@ -25,6 +25,8 @@
     <string name="player_next">Next</string>
     <string name="now_playing_title">Now playing</string>
     <string name="player_close">Close player</string>
+    <string name="player_queue">Queue</string>
+    <string name="player_tab_player">Player</string>
     <string name="player_shuffle">Shuffle</string>
     <string name="player_repeat_off">Repeat off</string>
     <string name="player_repeat_all">Repeat all songs</string>

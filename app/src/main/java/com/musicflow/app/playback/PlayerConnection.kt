@@ -40,6 +40,10 @@ class PlayerConnection @Inject constructor(
     private val _state = MutableStateFlow(PlaybackState())
     val state: StateFlow<PlaybackState> = _state.asStateFlow()
 
+    private val _queue = MutableStateFlow<List<QueueItem>>(emptyList())
+    /** The queue in the order it will play. Rebuilt only when the list or shuffle changes. */
+    val queue: StateFlow<List<QueueItem>> = _queue.asStateFlow()
+
     private var controller: MediaController? = null
     private var controllerFuture: ListenableFuture<MediaController>? = null
     private var pendingCommand: ((MediaController) -> Unit)? = null
@@ -56,6 +60,13 @@ class PlayerConnection @Inject constructor(
         }
 
         override fun onEvents(player: Player, events: Player.Events) {
+            if (events.containsAny(
+                    Player.EVENT_TIMELINE_CHANGED,
+                    Player.EVENT_SHUFFLE_MODE_ENABLED_CHANGED,
+                )
+            ) {
+                publishQueue(player)
+            }
             publish(player)
             updateTicker(player.isPlaying)
         }
@@ -81,6 +92,7 @@ class PlayerConnection @Inject constructor(
                     controller = connected
                     connected.addListener(playerListener)
                     publish(connected)
+                    publishQueue(connected)
                     updateTicker(connected.isPlaying)
                     pendingCommand?.invoke(connected)
                     pendingCommand = null
@@ -99,6 +111,14 @@ class PlayerConnection @Inject constructor(
         runWhenConnected { player ->
             player.setMediaItems(items, index, C.TIME_UNSET)
             player.prepare()
+            player.play()
+        }
+    }
+
+    /** Starts the queue item at [index] from the beginning. */
+    fun playAt(index: Int) = runWhenConnected { player ->
+        if (index in 0 until player.mediaItemCount) {
+            player.seekTo(index, 0L)
             player.play()
         }
     }
@@ -149,6 +169,25 @@ class PlayerConnection @Inject constructor(
             shuffleEnabled = player.shuffleModeEnabled,
             repeatMode = player.repeatMode.toRepeatMode(),
         )
+    }
+
+    private fun publishQueue(player: Player) {
+        val timeline = player.currentTimeline
+        val shuffled = player.shuffleModeEnabled
+        val items = mutableListOf<QueueItem>()
+        var index = timeline.getFirstWindowIndex(shuffled)
+        while (index != C.INDEX_UNSET && items.size < timeline.windowCount) {
+            val item = player.getMediaItemAt(index)
+            items += QueueItem(
+                index = index,
+                mediaId = item.mediaId,
+                title = item.mediaMetadata.title?.toString().orEmpty(),
+                artist = item.mediaMetadata.artist?.toString(),
+                artworkUri = item.mediaMetadata.artworkUri?.toString(),
+            )
+            index = timeline.getNextWindowIndex(index, Player.REPEAT_MODE_OFF, shuffled)
+        }
+        _queue.value = items
     }
 
     /** Updates the progress only while something is playing, so an idle app does no work. */
