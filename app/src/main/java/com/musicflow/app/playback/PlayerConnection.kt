@@ -34,6 +34,7 @@ import kotlinx.coroutines.launch
 @Singleton
 class PlayerConnection @Inject constructor(
     @ApplicationContext private val context: Context,
+    private val recentlyPlayed: RecentlyPlayed,
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
 
@@ -57,6 +58,7 @@ class PlayerConnection @Inject constructor(
 
         override fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int) {
             lastError = null
+            mediaItem?.let { recentlyPlayed.add(it.mediaId) }
         }
 
         override fun onEvents(player: Player, events: Player.Events) {

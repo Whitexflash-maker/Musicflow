@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.musicflow.app.domain.model.Song
 import com.musicflow.app.domain.repository.SongRepository
 import com.musicflow.app.playback.PlayerConnection
+import com.musicflow.app.playback.RecentlyPlayed
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -20,7 +21,10 @@ import kotlinx.coroutines.launch
 class HomeViewModel @Inject constructor(
     private val songRepository: SongRepository,
     private val playerConnection: PlayerConnection,
+    recentlyPlayed: RecentlyPlayed,
 ) : ViewModel() {
+
+    val recentIds: StateFlow<List<String>> = recentlyPlayed.ids
 
     private val _songs = MutableStateFlow<List<Song>>(emptyList())
     val songs: StateFlow<List<Song>> = _songs.asStateFlow()
